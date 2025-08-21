@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy 17th Birthday</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(to bottom right, #fcefee, #fff6f6);
+      font-family: 'Georgia', serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .book {
+      width: 650px;
+      height: 450px;
+      perspective: 2000px;
+      position: relative;
+    }
+    .page {
+      width: 100%;
+      height: 100%;
+      background: white;
+      border: 2px solid #d88;
+      border-radius: 12px;
+      position: absolute;
+      transform-origin: left;
+      transition: transform 1.2s ease-in-out;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 20px;
+      line-height: 1.5;
+      padding: 30px;
+      box-sizing: border-box;
+      backface-visibility: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .page:nth-child(odd) { background: #fffaf6; }
+    .page.flipped { transform: rotateY(-180deg); }
+    h2 { margin: 0 0 10px; }
+    audio { display: none; }
+  </style>
+</head>
+<body>
+  <div class="book" id="book">
+    <!-- Cover -->
+    <div class="page">
+      <center>
+        <h2>Happy 17th Birthday, Ashwantika ❤️</h2>
+        <p>I may have missed your first 16 birthdays, but today, I’m here with<br>
+        <b>17 reasons why I love you</b> and <b>17 memories I’ll always cherish.</b></p>
+      </center>
+    </div>
+
+    <!-- 17 Reasons -->
+    <div class="page">Reason 1: You bring light even on my darkest days.</div>
+    <div class="page">Reason 2: Your laughter is my favorite melody.</div>
+    <div class="page">Reason 3: You are unapologetically yourself, and I admire that.</div>
+    <div class="page">Reason 4: You never fail to surprise me with your sweetness.</div>
+    <div class="page">Reason 5: You remind me that love has no boundaries.</div>
+    <div class="page">Reason 6: You make me proud to call you my kid.</div>
+    <div class="page">Reason 7: You listen to me in ways no one else does.</div>
+    <div class="page">Reason 8: Your voice feels like home to me.</div>
+    <div class="page">Reason 9: You make the simplest moments unforgettable.</div>
+    <div class="page">Reason 10: You’ve taught me to see the world differently.</div>
+    <div class="page">Reason 11: You forgive, even when I mess up.</div>
+    <div class="page">Reason 12: You trust me with your heart.</div>
+    <div class="page">Reason 13: You make even silly arguments meaningful.</div>
+    <div class="page">Reason 14: You show me what strength really looks like.</div>
+    <div class="page">Reason 15: You never let distance affect our bond.</div>
+    <div class="page">Reason 16: You remind me what unconditional love feels like.</div>
+    <div class="page">Reason 17: Simply because—you are YOU, and that’s enough.</div>
+
+    <!-- 17 Moments -->
+    <div class="page">Moment 1: The first time I spoke to you among thousands, one cute, sweet, naughty, and dangerously lovable kid caught my attention—you.</div>
+    <div class="page">Moment 2: The way we proudly introduced each other—“She adopted me, I’m her kid.” It still makes me smile.</div>
+    <div class="page">Moment 3: When you told me your name—Ashwantika. Beautiful, just like you.</div>
+    <div class="page">Moment 4: The day we moved from the main group to our own little space—it became our safe corner.</div>
+    <div class="page">Moment 5: Our first small misunderstanding, where you even made me cry. But it only made us stronger.</div>
+    <div class="page">Moment 6: When you opened up to me and showed me your beautiful soul.</div>
+    <div class="page">Moment 7: You forcing me to tell you about Ibti, and me finally opening up—that trust meant everything.</div>
+    <div class="page">Moment 8: Our first Google Meet, where I got to learn more about you. Special beyond words.</div>
+    <div class="page">Moment 9: Our first call—your voice… goodness, it was the most beautiful sound.</div>
+    <div class="page">Moment 10: Me almost becoming a stalker, trying to learn everything about you—even your address! (Don’t worry, harmless 😅)</div>
+    <div class="page">Moment 11: Our movie night, when you made me watch “Terrifier”—and yes, I was terrified!</div>
+    <div class="page">Moment 12: Meeting the three bunnies and sharing endless talks about them.</div>
+    <div class="page">Moment 13: Our first “I love you,” and our promise to never sleep without saying it.</div>
+    <div class="page">Moment 14: The monkey and the sloth—our characters, our little world.</div>
+    <div class="page">Moment 15: The day you made me vomit with your crazy food habits—still unforgettable!</div>
+    <div class="page">Moment 16: The most beautiful present you gave me on my birthday—it meant more than you know.</div>
+    <div class="page">Moment 17: And now, your 17th birthday. A memory we’re creating today, one I’ll carry forever. ❤️</div>
+
+    <!-- Closing -->
+    <div class="page">
+      <center>
+        <h2>Happy 17th Birthday, my dearest kid 💕</h2>
+        <p>No matter how many birthdays I missed, I promise to be here for the rest of them.<br>
+        I love you always, Ashwantika. ❤️</p>
+      </center>
+    </div>
+  </div>
+
+  <!-- Background music -->
+  <audio id="bg-music" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    let current = 0;
+    const pages = document.querySelectorAll('.page');
+    pages.forEach((page, i) => page.style.zIndex = pages.length - i);
+
+    function flipPage() {
+      if (current < pages.length) {
+        pages[current].classList.add('flipped');
+        current++;
+      }
+    }
+
+    // Auto flip every 4 seconds
+    setInterval(flipPage, 4000);
+  </script>
+</body>
+</html>
